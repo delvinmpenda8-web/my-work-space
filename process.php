@@ -6,26 +6,24 @@ if (!isset($_SESSION['students'])) {
 	$_SESSION['students']=[];
 }
 
-#this captures our form data
-$name = $_POST['name'];
-$email = $_POST['email'];
-$module = $_POST['module'];
-$result = $_POST['result'];
+// capture and sanitize form data
+$name = isset($_POST['name']) ? trim($_POST['name']) : '';
+$email = isset($_POST['email']) ? trim($_POST['email']) : '';
+$module = isset($_POST['module']) ? trim($_POST['module']) : '';
+$result = isset($_POST['result']) ? (int)$_POST['result'] : 0;
 
-#Result Logic(fail/pass)
-$status = ($result >=50)? "pass" : "fail";
+// Result logic (pass/fail)
+$status = ($result >= 50) ? "pass" : "fail";
 
-#Store student in session array
-$_SESSION['students'][]=[
-	"name" => $_POST['name'],
-	"email" => $_POST['email'],
-	"module" => $_POST['module'],
-	"result" => $_POST['result'],
+// Store student in session array
+$_SESSION['students'][] = [
+	"name" => $name,
+	"email" => $email,
+	"module" => $module,
+	"result" => $result,
 	"status" => $status,
 ];
 
 #Redirect to display page
-header("location:students.php");
+header("Location:students.php");
 exit();
-?>
-

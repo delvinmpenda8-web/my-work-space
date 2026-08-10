@@ -47,6 +47,7 @@ input[type=submit]:hover{
 	margin: 40px auto;
 }
 
+
 table{
 	width: 100px;
 	border-collapse: collapse;
@@ -73,12 +74,12 @@ a{
 	display: inline-block;
 	margin-top: 20px;
 	padding: 10px 20px;
-	background: #28a745;
+	background: #0056b3;
 	color: white;
 	text-decoration: none;
 	border-radius: 5px;
 }
 
 a:hover{
-	background: #218838;
+	background: #007bff;
 }
